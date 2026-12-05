@@ -77,6 +77,7 @@ Prepare (return unsigned transactions; nothing is sent, and the user reviews and
 
 - `phlece_prepare_trade`: any one-time approvals, then the swap, for a named wallet. It checks the balance, and simulates the swap when the wallet's approvals are already in place. `payWith` works here too: the approvals are for the coin paid with, and the route is one transaction.
 - `phlece_prepare_claim`: kind `creator` pays a coin's creator fees to its registered payout wallet (any wallet may send it); kind `dividends` claims a holder's USDC dividends (the holding wallet must send it).
+- `phlece_limit_order`: limit orders. Action `list` shows open orders (each marked `fillableNow`); `place` prepares an order at a `price` or a `marketCap` with a tip (0 to 3%) and an expiry (up to 30 days); `cancel` closes the wallet's own order; `fill` prepares the fill of anyone's order, which earns its tip and needs only USDC for gas. The coins stay in the maker's wallet until a fill.
 
 Launch (returns unsigned transactions; nothing is sent, and the user approves the exact terms before signing):
 

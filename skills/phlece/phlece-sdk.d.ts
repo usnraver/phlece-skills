@@ -41,6 +41,7 @@ export declare class Phlece {
   quote(q: TradeQuery): Promise<any>;
   prepareTrade(q: TradeQuery & { wallet: string }): Promise<any>;
   prepareClaim(q: { wallet: string; coin: string; kind: string }): Promise<any>;
+  limitOrder(q: { action: 'list' | 'place' | 'cancel' | 'fill'; wallet?: string; coin?: string; maker?: string; fillableOnly?: boolean; side?: 'buy' | 'sell'; amount?: string; price?: string; marketCap?: string; tipPct?: number; days?: number; id?: number }): Promise<any>;
   prepareLaunch(q: Record<string, unknown>): Promise<any>;
   wallet(wallet: string, coins?: string[]): Promise<any>;
   transaction(tx: string): Promise<any>;

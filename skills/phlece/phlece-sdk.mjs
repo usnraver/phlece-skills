@@ -106,6 +106,8 @@ export class Phlece {
   prepareTrade(q) { return this.call('phlece_prepare_trade', q); }
   /** Unsigned claim of creator fees or holder dividends. @param {{ wallet: string, coin: string, kind: string }} q */
   prepareClaim(q) { return this.call('phlece_prepare_claim', q); }
+  /** Limit orders: { action: 'list' | 'place' | 'cancel' | 'fill', ... }. Returns unsigned transactions. */
+  limitOrder(q) { return this.call('phlece_limit_order', q); }
   /** Unsigned launch. Needs a hook salt found on your machine: the CLI (phlece.fun/agent/phlece-agent.mjs) finds it. */
   prepareLaunch(q) { return this.call('phlece_prepare_launch', q); }
   /** A wallet's balances on Phlece coins. */
