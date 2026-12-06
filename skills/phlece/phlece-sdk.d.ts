@@ -41,9 +41,38 @@ export declare class Phlece {
   quote(q: TradeQuery): Promise<any>;
   prepareTrade(q: TradeQuery & { wallet: string }): Promise<any>;
   prepareClaim(q: { wallet: string; coin: string; kind: string }): Promise<any>;
-  limitOrder(q: { action: 'list' | 'place' | 'cancel' | 'fill'; wallet?: string; coin?: string; maker?: string; fillableOnly?: boolean; side?: 'buy' | 'sell'; amount?: string; price?: string; marketCap?: string; tipPct?: number; days?: number; id?: number }): Promise<any>;
-  prepareLaunch(q: Record<string, unknown>): Promise<any>;
+  limitOrder(q: { action: 'list' | 'place' | 'cancel' | 'fill'; wallet?: string; coin?: string; maker?: string; fillableOnly?: boolean; side?: 'buy' | 'sell'; amount?: string; price?: string; marketCap?: string; tipPct?: number; days?: number; id?: number; /** cancel, fill: the order's book as `list` shows it. Coins launched with launch rules use 'rules'. Default 'standard'. */ book?: 'standard' | 'rules' }): Promise<any>;
+  /** Pass `rules` (even `{}`) to launch with launch rules through the newer launch contract: no hookSalt is needed then. Rules are permanent. */
+  prepareLaunch(q: Record<string, unknown> & { rules?: PhleceLaunchRules }): Promise<any>;
   wallet(wallet: string, coins?: string[]): Promise<any>;
   transaction(tx: string): Promise<any>;
 }
 export default Phlece;
+
+/** Optional launch rules, fixed for good at launch. Leave a rule out to keep it off. */
+export interface PhleceLaunchRules {
+  /** Opening surcharge at second 0, 10 to 99 (percent). Default 99. */
+  snipeStartPct?: number;
+  /** Seconds until the opening surcharge reaches zero, 3 to 60. Default 3. */
+  snipeWindowSec?: number;
+  /** Most of the supply one wallet may hold while the cap runs, 0.5 to 5 (percent). */
+  walletCapPct?: number;
+  /** How long the wallet cap runs, 1 to 1440 minutes. */
+  walletCapMinutes?: number;
+  /** PAUSED: refused if above 0. Melting sell fee: extra sell fee when a wallet buys, up to 15 (percent). */
+  exitStartPct?: number;
+  /** PAUSED: refused if above 0. Hours of holding until the melting sell fee reaches zero, 1 to 720. */
+  exitMeltHours?: number;
+  /** Price-jump fee ceiling, up to 10 (percent). */
+  stormMaxPct?: number;
+  /** Hundredths of a percent added per 1% the price moved in the block, 1 to 500. Default 100. */
+  stormRate?: number;
+  /** One wallet cannot buy and sell in the same block. */
+  sameBlockGuard?: boolean;
+  /** Days the creator's opening buy is locked, up to 365. */
+  devLockDays?: number;
+  /** Days over which it unlocks after the lock, up to 730. */
+  vestDays?: number;
+  /** Days after the lock before any unlocks; not longer than vestDays. */
+  vestCliffDays?: number;
+}
