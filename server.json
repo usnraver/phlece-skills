@@ -3,7 +3,7 @@
   "name": "fun.phlece/phlece",
   "title": "Phlece",
   "description": "Coin launchpad on Arc (USDC gas): read coins, trades and stats; build unsigned trades and launches.",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "websiteUrl": "https://phlece.fun/agents",
   "remotes": [
     { "type": "streamable-http", "url": "https://phlece.fun/mcp" }

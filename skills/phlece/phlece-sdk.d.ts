@@ -43,13 +43,23 @@ export declare class Phlece {
   prepareClaim(q: { wallet: string; coin: string; kind: string }): Promise<any>;
   limitOrder(q: { action: 'list' | 'place' | 'cancel' | 'fill'; wallet?: string; coin?: string; maker?: string; fillableOnly?: boolean; side?: 'buy' | 'sell'; amount?: string; price?: string; marketCap?: string; tipPct?: number; days?: number; id?: number; /** cancel, fill: the order's book as `list` shows it. Coins launched with launch rules use 'rules'. Default 'standard'. */ book?: 'standard' | 'rules' }): Promise<any>;
   /** Pass `rules` (even `{}`) to launch with launch rules through the newer launch contract: no hookSalt is needed then. Rules are permanent. */
-  prepareLaunch(q: Record<string, unknown> & { rules?: PhleceLaunchRules }): Promise<any>;
+  prepareLaunch(q: Record<string, unknown> & { rules?: PhleceLaunchRules; holdersFirst?: PhleceHoldersFirst }): Promise<any>;
   /** A Phlece pool for an 18-decimal Arc coin Phlece did not launch. coinAmount and pairAmount set the opening price; the wallet earns 80% of every fee and its position is NOT locked. One Phlece pool per coin. */
   prepareOpenPool(q: { wallet: string; coin: string; coinAmount: string; pairAmount: string; buyTaxPct: number; sellTaxPct: number; pair?: string; payoutWallet?: string; rules?: { snipeStartPct?: number; snipeWindowSec?: number; stormMaxPct?: number; stormRate?: number; sameBlockGuard?: boolean } }): Promise<any>;
   wallet(wallet: string, coins?: string[]): Promise<any>;
   transaction(tx: string): Promise<any>;
 }
 export default Phlece;
+
+/** Holders first (v3.1, Dec 9, 2026): for `minutes` after launch only wallets holding at least `minHeld` of `coin` can buy. Selling is never limited. Permanent. */
+export interface PhleceHoldersFirst {
+  /** The coin buyers must hold: an 0x address, or "PHLECE" (the default). Not the new coin itself. */
+  coin?: string;
+  /** How much of it, in whole coins (decimals allowed). */
+  minHeld: string;
+  /** How long it runs after launch, 0 to 43200 (30 days). Default 10. 0 keeps it for good. */
+  minutes?: number;
+}
 
 /** Optional launch rules, fixed for good at launch. Leave a rule out to keep it off. */
 export interface PhleceLaunchRules {
@@ -61,9 +71,9 @@ export interface PhleceLaunchRules {
   walletCapPct?: number;
   /** How long the wallet cap runs, 1 to 1440 minutes. */
   walletCapMinutes?: number;
-  /** PAUSED: refused if above 0. Melting sell fee: extra sell fee when a wallet buys, up to 15 (percent). */
+  /** Melting sell fee: extra sell fee when a wallet buys, up to 15 (percent), melting to zero the longer it holds. Paused Dec 5 to 9, 2026; on again since. */
   exitStartPct?: number;
-  /** PAUSED: refused if above 0. Hours of holding until the melting sell fee reaches zero, 1 to 720. */
+  /** Hours of holding until the melting sell fee reaches zero, 1 to 720. */
   exitMeltHours?: number;
   /** Price-jump fee ceiling, up to 10 (percent). */
   stormMaxPct?: number;
