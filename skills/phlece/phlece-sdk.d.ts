@@ -44,6 +44,8 @@ export declare class Phlece {
   limitOrder(q: { action: 'list' | 'place' | 'cancel' | 'fill'; wallet?: string; coin?: string; maker?: string; fillableOnly?: boolean; side?: 'buy' | 'sell'; amount?: string; price?: string; marketCap?: string; tipPct?: number; days?: number; id?: number; /** cancel, fill: the order's book as `list` shows it. Coins launched with launch rules use 'rules'. Default 'standard'. */ book?: 'standard' | 'rules' }): Promise<any>;
   /** Pass `rules` (even `{}`) to launch with launch rules through the newer launch contract: no hookSalt is needed then. Rules are permanent. */
   prepareLaunch(q: Record<string, unknown> & { rules?: PhleceLaunchRules }): Promise<any>;
+  /** A Phlece pool for an 18-decimal Arc coin Phlece did not launch. coinAmount and pairAmount set the opening price; the wallet earns 80% of every fee and its position is NOT locked. One Phlece pool per coin. */
+  prepareOpenPool(q: { wallet: string; coin: string; coinAmount: string; pairAmount: string; buyTaxPct: number; sellTaxPct: number; pair?: string; payoutWallet?: string; rules?: { snipeStartPct?: number; snipeWindowSec?: number; stormMaxPct?: number; stormRate?: number; sameBlockGuard?: boolean } }): Promise<any>;
   wallet(wallet: string, coins?: string[]): Promise<any>;
   transaction(tx: string): Promise<any>;
 }

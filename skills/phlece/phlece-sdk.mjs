@@ -110,6 +110,8 @@ export class Phlece {
   limitOrder(q) { return this.call('phlece_limit_order', q); }
   /** Unsigned launch. Needs a hook salt found on your machine: the CLI (phlece.fun/agent/phlece-agent.mjs) finds it. */
   prepareLaunch(q) { return this.call('phlece_prepare_launch', q); }
+  // A pool for a coin that already exists on Arc (agent server 0.7.0).
+  prepareOpenPool(q) { return this.call('phlece_prepare_open_pool', q); }
   /** A wallet's balances on Phlece coins. */
   wallet(wallet, coins) { return this.call('phlece_get_wallet', coins ? { wallet, coins } : { wallet }); }
   /** What a transaction did, read from Arc. */
